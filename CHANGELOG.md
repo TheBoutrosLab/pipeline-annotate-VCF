@@ -8,6 +8,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-11
+
 ### Added
 
 - Add VEP VCF output and options to toggle custom GTF annotation, output restrictions and extra VEP options
@@ -63,4 +65,5 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 [2.0.0]: https://github.com/TheBoutrosLab/pipeline-annotate-VCF/compare/v1.1.2...v2.0.0
 [2.1.0]: https://github.com/TheBoutrosLab/pipeline-annotate-VCF/compare/v2.0.0...v2.1.0
 [2.1.1]: https://github.com/TheBoutrosLab/pipeline-annotate-VCF/compare/v2.1.0...v2.1.1
-[unreleased]: https://github.com/TheBoutrosLab/pipeline-annotate-VCF/compare/v2.1.1...HEAD
+[2.2.0]: https://github.com/TheBoutrosLab/pipeline-annotate-VCF/compare/v2.1.1...v2.2.0
+[unreleased]: https://github.com/TheBoutrosLab/pipeline-annotate-VCF/compare/v2.2.0...HEAD
