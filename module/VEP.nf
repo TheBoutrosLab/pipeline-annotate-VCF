@@ -87,7 +87,8 @@ process filter_annotation_VEP {
     // NOTE: filtering VCF output on the custom GTF source (`Source = ...`) has not been tested
     output_ext = params.VEP_output_format == 'vcf' ? 'vcf' : 'txt'
     filtered_output = "${output_filename}.${output_ext}"
-    arg_format = params.VEP_output_format == 'vcf' ? '--format vcf' : ''
+    // --only_matched drops CSQ entries from other sources; by default filter_vep keeps the whole VCF line
+    arg_format = params.VEP_output_format == 'vcf' ? '--format vcf --only_matched' : ''
     """
     set -euo pipefail
 
