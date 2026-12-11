@@ -15,11 +15,11 @@ process annotate_VCF_VEP {
     tuple path(vcf), path(vcf_index)
     path genome_fasta
     path genome_fasta_index
-    path annotation_gtf
-    path annotation_gtf_index
+    path annotation_gtf          // [] when params.VEP_custom_gtf is false
+    path annotation_gtf_index    // [] when params.VEP_custom_gtf is false
 
     output:
-    path output_file, emit: 'vep_tsv'
+    path output_file, emit: 'vep_output'
 
     script:
     output_filename = generate_standard_filename(
@@ -28,7 +28,14 @@ process annotate_VCF_VEP {
         params.sample_id,
         [:]
     )
-    output_file = "${output_filename}.tsv"
+    output_ext = params.VEP_output_format == 'vcf' ? 'vcf' : 'tsv'
+    output_file = "${output_filename}.${output_ext}"
+
+    arg_format = params.VEP_output_format == 'vcf' ? '--vcf' : ''
+    arg_restrict = params.VEP_restrict_output ? '--distance 0 --no_intergenic' : ''
+    arg_chr = params.chromosomes ? "--chr ${params.chromosomes}" : ''
+    arg_custom = params.VEP_custom_gtf ? "--custom ${annotation_gtf},${params.genome_annotation_version},gtf" : ''
+    arg_extra_options = "${params.VEP_extra_options}"
 
     """
     set -euo pipefail
@@ -40,14 +47,15 @@ process annotate_VCF_VEP {
         --no_stats \
         --fork ${task.cpus} \
         --buffer_size 10000 \
-        --distance 0 \
         --assembly ${params.genome_assembly_version} \
-        --no_intergenic \
-        --chr ${params.chromosomes} \
         -i ${vcf} \
         -o ${output_file} \
         --fasta ${genome_fasta} \
-        --custom ${annotation_gtf},${params.genome_annotation_version},gtf
+        $arg_format \
+        $arg_restrict \
+        $arg_chr \
+        $arg_custom \
+        $arg_extra_options
     """
 }
 
@@ -63,10 +71,10 @@ process filter_annotation_VEP {
 
     input:
     val META
-    path vep_tsv
+    path vep_output
 
     output:
-    path filtered_tsv, emit: 'filtered_tsv'
+    path filtered_output, emit: 'filtered_output'
 
     script:
     output_filename = generate_standard_filename(
@@ -75,12 +83,20 @@ process filter_annotation_VEP {
         params.sample_id,
         [additional_information: "filtered"]
     )
-    filtered_tsv = "${output_filename}.txt"
+    // VCF output is published after bgzip/tabix in workflow_VEP; tab output is published here as *.txt
+    // NOTE: filtering VCF output on the custom GTF source (`Source = ...`) has not been tested
+    output_ext = params.VEP_output_format == 'vcf' ? 'vcf' : 'txt'
+    filtered_output = "${output_filename}.${output_ext}"
+    // --only_matched drops CSQ entries from other sources; by default filter_vep keeps the whole VCF line
+    arg_format = params.VEP_output_format == 'vcf' ? '--format vcf --only_matched' : ''
     """
+    set -euo pipefail
+
     filter_vep \
         --force_overwrite \
-        -i ${vep_tsv} \
-        -o ${filtered_tsv} \
+        $arg_format \
+        -i ${vep_output} \
+        -o ${filtered_output} \
         --filter "Source = ${params.genome_annotation_version}"
     """
 }
