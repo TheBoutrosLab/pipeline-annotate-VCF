@@ -102,7 +102,7 @@
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
       <li class="breadcrumb-item active">Outputs</li>
     <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/TheBoutrosLab/pipeline-annotate-VCF/blob/0675983b10e9cffc30c0176304825d312618aaef/README.md" class="icon icon-github"> Edit on GitHub</a>
+          <a href="https://github.com/TheBoutrosLab/pipeline-annotate-VCF/blob/80918476aa68e642c47989ca237b7278cae71cbf/README.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
   </ul>
   <hr/>
@@ -136,9 +136,19 @@
 <td>SnpEff gene list (SnpEff)</td>
 </tr>
 <tr>
-<td><code>VEP-{version}_{dataset_id}_{sample_id}.txt</code></td>
+<td><code>VEP-{version}_{dataset_id}_{sample_id}.tsv</code></td>
+<td><code>.tsv</code></td>
+<td>VEP annotation results (<code>VEP_output_format = 'tab'</code>)</td>
+</tr>
+<tr>
+<td><code>VEP-{version}_{dataset_id}_{sample_id}_filtered.txt</code></td>
 <td><code>.txt</code></td>
-<td>VEP annotation results</td>
+<td>VEP annotation results filtered to <code>annotation_gtf</code> transcripts (<code>VEP_output_format = 'tab'</code>, <code>VEP_custom_gtf = true</code>)</td>
+</tr>
+<tr>
+<td><code>VEP-{version}_{dataset_id}_{sample_id}[_filtered].vcf.gz</code></td>
+<td><code>.vcf.gz</code> &amp; <code>.tbi</code></td>
+<td>VEP-annotated VCF; <code>_filtered</code> when <code>VEP_custom_gtf = true</code> (<code>VEP_output_format = 'vcf'</code>)</td>
 </tr>
 <tr>
 <td><code>report.html</code>, <code>timeline.html</code>, <code>trace.txt</code></td>

@@ -110,7 +110,7 @@
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
       <li class="breadcrumb-item active">Inputs</li>
     <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/TheBoutrosLab/pipeline-annotate-VCF/blob/0675983b10e9cffc30c0176304825d312618aaef/README.md" class="icon icon-github"> Edit on GitHub</a>
+          <a href="https://github.com/TheBoutrosLab/pipeline-annotate-VCF/blob/80918476aa68e642c47989ca237b7278cae71cbf/README.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
   </ul>
   <hr/>
@@ -288,16 +288,94 @@
 </tbody>
 </table>
 <h3 id="vep-specific-configuration">VEP Specific Configuration</h3>
-<p>| Input and Input Parameter | Required | Type | Description | Location |
-| vep_cache | yes | path | VEP cache. See <a href="https://useast.ensembl.org/info/docs/tools/vep/script/vep_cache.html">here</a> |
-| genome_assembly_version | yes | string | Genome assembly version (<em>e.g.</em>, GRCh38) |
-| genome_annotation_version | yes | string | Genome annotation version (<em>e.g.</em>, GENCODEv34) |
-| annotation_gtf | yes | path | Genome anntotation GTF file. |
-| genome_fasta | yes | path | Genome assembly FASTA file. This should be obtained from the same source as <code>annotation_gtf</code> with the same version. |
-| chromosomes | yes | string | Chromosomes that the VEP records should be annotated. The format <strong>must</strong> match with <code>annotation_gtf</code>. |</p>
+<table>
+<thead>
+<tr>
+<th>Input and Input Parameter</th>
+<th>Required</th>
+<th>Type</th>
+<th>Description</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vep_cache</td>
+<td>yes</td>
+<td>path</td>
+<td>VEP cache. See <a href="https://useast.ensembl.org/info/docs/tools/vep/script/vep_cache.html">here</a></td>
+<td>config</td>
+</tr>
+<tr>
+<td>genome_assembly_version</td>
+<td>yes</td>
+<td>string</td>
+<td>Genome assembly version (<em>e.g.</em>, GRCh38)</td>
+<td>config</td>
+</tr>
+<tr>
+<td>genome_annotation_version</td>
+<td>when <code>VEP_custom_gtf = true</code></td>
+<td>string</td>
+<td>Genome annotation version (<em>e.g.</em>, GENCODEv34)</td>
+<td>config</td>
+</tr>
+<tr>
+<td>annotation_gtf</td>
+<td>when <code>VEP_custom_gtf = true</code></td>
+<td>path</td>
+<td>Genome anntotation GTF file.</td>
+<td>config</td>
+</tr>
+<tr>
+<td>genome_fasta</td>
+<td>yes</td>
+<td>path</td>
+<td>Genome assembly FASTA file. This should be obtained from the same source as <code>annotation_gtf</code> with the same version.</td>
+<td>config</td>
+</tr>
+<tr>
+<td>chromosomes</td>
+<td>no</td>
+<td>string</td>
+<td>Chromosomes that the VEP records should be annotated, passed to <code>--chr</code>. The format <strong>must</strong> match with <code>annotation_gtf</code>. Set to <code>''</code> to annotate all chromosomes.</td>
+<td>config</td>
+</tr>
+<tr>
+<td>VEP_output_format</td>
+<td>yes</td>
+<td>string</td>
+<td><code>tab</code> (default) or <code>vcf</code>. <code>vcf</code> writes a bgzipped, tabix-indexed VCF with a <code>CSQ</code> INFO field.</td>
+<td>config</td>
+</tr>
+<tr>
+<td>VEP_custom_gtf</td>
+<td>yes</td>
+<td>boolean</td>
+<td>Annotate with <code>--custom annotation_gtf</code> and filter to its transcripts, default is <code>true</code>. Set to <code>false</code> to use only the VEP cache.</td>
+<td>config</td>
+</tr>
+<tr>
+<td>VEP_restrict_output</td>
+<td>yes</td>
+<td>boolean</td>
+<td>Add <code>--distance 0 --no_intergenic</code>, default is <code>true</code>.</td>
+<td>config</td>
+</tr>
+<tr>
+<td>VEP_extra_options</td>
+<td>no</td>
+<td>string</td>
+<td>Extra options appended to the <code>vep</code> command, such as <code>--symbol --canonical --hgvs</code></td>
+<td>config</td>
+</tr>
+</tbody>
+</table>
 <blockquote>
 <p>[!IMPORTANT]
 <code>annotation_gtf</code> must be sorted based on the coordinates of features (<code>sort -k1,1 -k4,4n</code>) and bgzipped. A index file created using <code>tabix</code> with suffix of ".tbi" must also present under the same directory.</p>
+<p>[!NOTE]
+The VEP version in <code>docker_image_VEP</code> must match the cache version in <code>vep_cache</code>.</p>
 </blockquote>
 <hr />
               
